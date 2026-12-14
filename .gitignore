@@ -20,8 +20,15 @@ STUDIE/
 **/decision-predictions*.jsonl
 **/secure-text-avatar*.json
 **/secure-avatar*.json
+**/config.local.json
+config.local.json
+**/BEWERTUNG*.html
+**/avatar-bewertung*.json
+**/avatar-rating-response*.json
 # Öffentliche Verträge bleiben trotz outputnaher Namen versioniert:
 !schemas/secure-text-avatar-output.schema.json
+!schemas/avatar-rating-input.schema.json
+!schemas/avatar-rating-response.schema.json
 # Die generischen Vorlagen explizit behalten:
 !templates/
 !templates/**
@@ -54,6 +61,49 @@ LOCK*.txt
 # Maintenance run protocol (pipeline material, not repository content)
 _after-care/
 
+# Security & Credentials
+*.pem
+*.key
+*.pfx
+*.p12
+*.crt
+*.cert
+*.token
+*.secret
+.npmrc
+.pypirc
+credentials.json
+secrets.json
+id_rsa*
+id_ed25519*
+
+# Patch & Merge Residues
+*.orig
+*.rej
+
+# Multi-Host Conflict Artifacts
+*-WORKSTATION-LG.*
+*-ASUS-GEI.*
+*-IDEAPAD.*
+*-IDEAPAD-GEI*
+*-LAPTOP.*
+*-Mac Studio.*
+*_WORKSTATION*
+*_WORKSTATION-LG*
+*conflicted copy*
+* (Kopie)*
+
+# Temporary Test Runners & Pytest Dirs
+.pytest_temp/
+.pytest_tmp*/
+TASKPLAN_*.md
+*-TASKPLAN*
+
+# Lock Defense
+LOCK.dev.*
+LOCK.antigravity.*
+LOCK.bugsearch.*
+
 # IDE
 .idea/
 .vscode/
@@ -61,4 +111,8 @@ _after-care/
 # OS
 .DS_Store
 Thumbs.db
+thumbs.db
 desktop.ini
+Desktop.ini
+ehthumbs.db
+ehthumbs_vista.db
