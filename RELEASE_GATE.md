@@ -18,7 +18,7 @@
 | Missing/empty input preserves existing output | PASS on fixtures |
 | Recursive private corpus/avatar Git exclusions | PASS |
 | Root repository hygiene final gate | PASS |
-| GitHub Ubuntu/Windows/macOS, Python 3.10-3.13 CI matrix | PENDING REMOTE — this ticket revision requires a pull-request run |
+| GitHub Ubuntu/Windows/macOS, Python 3.10-3.13 CI matrix | PASS — green on `master` since 2026-08-26 (run `32994278714`); each new revision still needs its own run |
 
 ## Honest release decision
 

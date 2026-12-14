@@ -89,7 +89,7 @@ Umbrella: open-bricks
 - `schemas/decision-prediction-event.schema.json` - versioned decision-event contract.
 - `schemas/secure-text-avatar-output.schema.json` - safe simulated-text output contract.
 - `docs/DECISION-PREDICTION-AND-SECURE-TEXT.md` - architecture, scoring and registry-integration notes.
-- `docs/SIMULATION-CHANNEL-KONZEPT.md` - bounded concept for a clearly labelled simulation channel.
+- `docs/SIMULATION-CHANNEL-KONZEPT.md` - bounded concept for a clearly labelled simulation channel (German only, concept stage, no implementation).
 - `tests/test_metadata.py` - metadata, CI matrix, security, schema, discovery and zero-egress contract tests.
 - `.gitignore` - excludes private corpora, generated avatar files, logs and local data.
 

@@ -76,7 +76,11 @@ class TestMetadataParity(unittest.TestCase):
 
         llms_text = self.llms_txt.read_text(encoding="utf-8")
         self.assertIn(f"Version: {version}", llms_text)
-        self.assertIn("Last-checked: 2026-10-29", llms_text)
+        # Assert the shape of the freshness stamp, not one frozen day. Pinning
+        # the literal date turned the marker that is supposed to prove a recent
+        # review into something no review may change: every refresh made the
+        # suite red, so the cheapest fix was to leave the stamp stale.
+        self.assertRegex(llms_text, r"Last-checked: \d{4}-\d{2}-\d{2}\b")
 
     def test_schema_validity(self):
         with open(self.classification_schema, "r", encoding="utf-8") as f:
