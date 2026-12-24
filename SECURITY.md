@@ -1,5 +1,9 @@
 # Security Policy / Sicherheitsrichtlinie
 
+> **Response times:** This is a small open-source project. All response times named in this repository are goals, not commitments.
+>
+> **Antwortzeiten:** Dies ist ein kleines Open-Source-Projekt. Alle in diesem Repository genannten Antwortzeiten sind Ziele, keine Zusagen.
+
 ## English
 
 ### Execution Safety, Local-First Isolation, and Privacy Invariants
@@ -29,10 +33,7 @@ The Secure-Mode prototype re-applies built-in redaction to retrieved evidence, o
 
 If you discover a security vulnerability, data leak risk, or redaction bypass, please report it privately to the maintainers rather than opening a public issue:
 
-- **Security Team**: [security@ellmos.ai](mailto:security@ellmos.ai)
-- **Ecosystem Security**: [security@open-bricks.org](mailto:security@open-bricks.org)
-- **Primary Maintainer**: [support@lukasgeiger.com](mailto:support@lukasgeiger.com)
-- **Ecosystem Lead**: [lukas@open-bricks.org](mailto:lukas@open-bricks.org)
+- **Maintainer**: [kontakt@lukas-geiger-ai.de](mailto:kontakt@lukas-geiger-ai.de)
 - **GitHub Security Advisories**: [Open a Private Advisory](https://github.com/open201miles/build-your-users-mind/security/advisories)
 - **Response SLA**: Initial triage and acknowledgment within 48 hours.
 
@@ -67,9 +68,6 @@ Der Prototyp für den sicheren Modus schwärzt abgerufene Evidenz erneut, lässt
 
 Wenn Sie eine Sicherheitslücke, Schwärzungsumgehung oder unzureichende Isolation feststellen, melden Sie diese bitte vertraulich an die Maintainer:
 
-- **Sicherheitsteam**: [security@ellmos.ai](mailto:security@ellmos.ai)
-- **Ökosystem-Sicherheit**: [security@open-bricks.org](mailto:security@open-bricks.org)
-- **Maintainer**: [support@lukasgeiger.com](mailto:support@lukasgeiger.com)
-- **Ökosystem-Leitung**: [lukas@open-bricks.org](mailto:lukas@open-bricks.org)
+- **Maintainer**: [kontakt@lukas-geiger-ai.de](mailto:kontakt@lukas-geiger-ai.de)
 - **GitHub Security Advisories**: [Privaten Sicherheitsbericht öffnen](https://github.com/open201miles/build-your-users-mind/security/advisories)
-- **Reaktionszeit (SLA)**: Erste Rückmeldung innerhalb von maximal 48 Stunden.
+- **Reaktionszeit (SLA)**: Erste Rückmeldung möglichst innerhalb von 48 Stunden.

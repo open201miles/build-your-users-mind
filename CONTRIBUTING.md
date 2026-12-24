@@ -15,7 +15,7 @@ Thank you for contributing to `build-your-users-mind`. We aim to keep the local-
 - **Strict Loopback Boundary in Secure-Mode:** The optional simulated text avatar (`secure_text_avatar.py`) strictly limits socket connections to loopback (`127.0.0.1`, `localhost`, `::1`) over HTTP. No outbound external connections are permitted.
 - **Never submit real private data:** Never commit real interaction logs, generated user profiles, filled avatar documents (`WHAT-USER-SAID.md`, `WHAT-WOULD-USER-SAY.md`), credentials, `.env` files, or private filesystem paths. All adapter fixtures and test cases must use purely synthetic test data.
 - **Unprivileged user-mode operation (`RunAsInvoker`):** All CLI routines and scripts must run within standard user privileges without administrative or root elevation (no sudo or UAC prompts).
-- **Statutory Liability Disclaimer & Security SLA:** Unpaid open-source provision governed by § 521 BGB Gefälligkeitsrecht. Security disclosures are handled with a committed 48-hour response time via `security@ellmos.ai` and `security@open-bricks.org` (or GitHub Private Vulnerability Reporting).
+- **Statutory Liability Disclaimer & Security SLA:** Unpaid open-source provision governed by § 521 BGB Gefälligkeitsrecht. Security disclosures are handled with a targeted 48-hour response time via `kontakt@lukas-geiger-ai.de` (or GitHub Private Vulnerability Reporting).
 
 ### 2. Local Development Workflow (Plan D)
 
@@ -66,7 +66,7 @@ Vielen Dank für deinen Beitrag zu `build-your-users-mind`. Wir halten die lokal
 - **Strikte Loopback-Grenze im Secure-Modus:** Der optionale Text-Avatar (`secure_text_avatar.py`) beschränkt Socket-Verbindungen strikt auf Loopback (`127.0.0.1`, `localhost`, `::1`) über HTTP. Ausgehende externe Verbindungen sind unzulässig.
 - **Niemals reale persönliche Daten einreichen:** Reiche niemals reale Interaktionsprotokolle, generierte Nutzerprofile, ausgefüllte Avatar-Dokumente (`WHAT-USER-SAID.md`, `WHAT-WOULD-USER-SAY.md`), Zugangsdaten, `.env`-Dateien oder private Dateipfade ein. Alle Adapter-Fixtures und Tests müssen rein synthetische Daten verwenden.
 - **Unprivilegierter Betrieb (`RunAsInvoker`):** Alle CLI-Routinen und Skripte laufen in Standard-Benutzerrechten ohne administrative Rechte oder Root-Erhöhung (kein sudo, keine UAC-Prompts).
-- **Gesetzlicher Haftungsausschluss & Sicherheits-SLA:** Unentgeltliche Bereitstellung nach § 521 BGB (Gefälligkeitsrecht). Sicherheitsmeldungen werden verbindlich innerhalb von 48 Stunden über `security@ellmos.ai` und `security@open-bricks.org` (oder GitHub Private Vulnerability Reporting) bearbeitet.
+- **Gesetzlicher Haftungsausschluss & Sicherheits-SLA:** Unentgeltliche Bereitstellung nach § 521 BGB (Gefälligkeitsrecht). Sicherheitsmeldungen werden möglichst innerhalb von 48 Stunden über `kontakt@lukas-geiger-ai.de` (oder GitHub Private Vulnerability Reporting) bearbeitet.
 
 ### 2. Lokaler Entwicklungsworkflow (Plan D)
 

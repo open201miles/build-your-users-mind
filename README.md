@@ -4,14 +4,11 @@
 
 <p align="center">
   <a href="https://github.com/open201miles/build-your-users-mind/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/open201miles/build-your-users-mind/ci.yml?branch=master&label=CI&logo=github" alt="CI"></a>
-  <a href="https://github.com/open201miles/build-your-users-mind/actions"><img src="https://img.shields.io/badge/tests-140%20passed%20%7C%20100%25%20green-brightgreen" alt="Tests"></a>
   <a href="https://github.com/open201miles/build-your-users-mind/releases"><img src="https://img.shields.io/badge/version-1.1.0--dev-blue" alt="Version"></a>
   <a href="https://www.python.org"><img src="https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue" alt="Python"></a>
   <a href="#"><img src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey" alt="Platform"></a>
   <a href="NOTICE"><img src="https://img.shields.io/badge/Attribution-NOTICE-blue.svg" alt="Attribution"></a>
-  <a href="SECURITY.md"><img src="https://img.shields.io/badge/privacy-100%25%20Offline%20%7C%20Zero--Egress-brightgreen" alt="Privacy"></a>
   <a href="SECURITY.md"><img src="https://img.shields.io/badge/security-Local--First%20%7C%20Redaction--Bound-success" alt="Security"></a>
-  <a href="SECURITY.md"><img src="https://img.shields.io/badge/Security%20SLA-48h%20Response%20%7C%205d%20Triage-blue" alt="Security SLA"></a>
   <a href="THIRD_PARTY_LICENSES.txt"><img src="https://img.shields.io/badge/Level%201%20SBOM-Plain--Text%20Companion-brightgreen" alt="Level 1 SBOM"></a>
   <a href="MARKETING-LOG.txt"><img src="https://img.shields.io/badge/Marketing%20Log-active-blue" alt="Marketing Log"></a>
   <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Last--Checked-2026--10--29-blue" alt="Last Checked"></a>
@@ -32,7 +29,7 @@
 - [1. Key Features & Highlights](#sec-01)
 - [2. System Architecture & Pipeline Design](#sec-02)
 - [3. Target Personas & Discoverability](#sec-03)
-- [4. Comparative Matrix vs. Alternatives](#sec-04)
+- [4. At a glance](#sec-04)
 - [5. Dual Mermaid Diagrams & Zero-Egress Lifecycle](#sec-05)
 - [6. Governance & Runtime Invariants](#sec-06)
 - [7. Deterministic Pipeline & Processing Steps](#sec-07)
@@ -110,25 +107,21 @@ The system transforms raw conversational telemetry into a structured, evidence-c
 - **Profile**: Engineers orchestrating autonomous AI agent swarms (Claude Code, OpenAI Codex, Gemini CLI, Kimi Code) for background task automation.
 - **Pain Points**: Agents operating without user presence frequently make wrong assumptions on recurring decisions, break unspoken operator conventions, or hallucinate operator intent.
 - **Solution**: Empirically grounded feedforward model distilling actual historical prompt decisions into citable rules with explicit confidence tiers (🟢/🟡/🔴).
-- **High-Intent Queries**: `"ai agent theory of mind user model"`, `"autonomous agent feedback precognition"`.
 
 ### 👤 `[PERSONA-02]` Local-First & Privacy-Focused Desktop Engineers
 - **Profile**: Developers and operators managing local workstations with strict air-gapped, zero-egress, or sensitive proprietary interaction logs.
 - **Pain Points**: Cloud-based personalization SaaS tools exfiltrate private developer prompts, API keys, intellectual property, and interaction transcripts to third-party servers.
 - **Solution**: 100% offline pipeline operating entirely on local disk with multi-pass secret redaction, SHA-256 bound corpus manifests, and loopback-only Secure-Mode avatar simulation.
-- **High-Intent Queries**: `"local-first user modeling from interaction logs"`, `"zero-egress prompt archaeology"`.
 
 ### 👤 `[PERSONA-03]` Cognitive Science, Theory-of-Mind & HCI Researchers
 - **Profile**: Academic and industry researchers investigating Theory-of-Mind (ToM), dyadic human-agent interaction, and user feedback dynamics in large language models.
 - **Pain Points**: Lack of reproducible, open benchmarks and empirical taxonomies to measure how accurately an agent can predict human reactions before execution.
 - **Solution**: Standardized 8-type Prompt-Archaeology taxonomy, calibrated Brier score and log-loss evaluation metrics, and Cohen's Kappa inter-rater agreement tooling.
-- **High-Intent Queries**: `"llm theory of mind prompt interaction protocols"`, `"calibrated feedback prediction scoring"`.
 
 ### 👤 `[PERSONA-04]` Prompt Engineers & Interaction Log Archaeologists
 - **Profile**: Prompt engineers looking to systematize long-term conversational memory across heterogeneous CLI coding tools and LLM frameworks.
 - **Pain Points**: Incompatible log schemas across different agent harnesses (Claude Code, Codex session wire, Gemini SQLite, Kimi) leading to fragmented memory.
 - **Solution**: Extensible source adapters normalizing disparate agent transcripts into stable JSONL corpora with outcome-linked turn signals and non-destructive ID preservation.
-- **High-Intent Queries**: `"prompt archaeology feedback precognition"`, `"agent memory decision support from prompt logs"`.
 
 ---
 
@@ -137,22 +130,20 @@ The system transforms raw conversational telemetry into a structured, evidence-c
 <a id="comparative-matrix"></a>
 <a id="4-vergleichsmatrix-vs-alternativen"></a>
 <a id="vergleichsmatrix"></a>
-## 4. Comparative Matrix vs. Alternatives
+## 4. At a glance
 
-The following 10-dimension comparative matrix contrasts `build-your-users-mind` against standard AI personalization and memory approaches, directly mapped to our Governance & Runtime Invariants (`INV-LOCAL-01` to `INV-SLA-10`):
-
-| Evaluation Dimension | build-your-users-mind | Vanilla LLM Prompting | Vector RAG / Embeddings | Fine-Tuned Custom Models | External Profiling SaaS | Invariant Link |
-|---|---|---|---|---|---|---|
-| **100% Offline / Zero-Egress** | **YES (Strict)** | Cloud API | Variable | Variable | NO (Hosted) | `INV-LOCAL-01` |
-| **Strict Loopback Boundary** | **YES (127.0.0.1 only)** | N/A | N/A | N/A | NO | `INV-LOOPBACK-02` |
-| **Multi-Pass Secret Redaction** | **YES (Built-in)** | NO | Manual | Manual | Opaque | `INV-REDACT-03` |
-| **Deterministic Citable IDs** | **YES (SHA-256)** | NO (Stochastic) | Approximate | NO (Black Box) | NO | `INV-DETERMINISTIC-04` |
-| **Strict Recommendation/Action Separation** | **YES (Hard Gate)** | NO | NO | NO | NO | `INV-SEPARATION-05` |
-| **Append-Only Decision Stream** | **YES (JSONL)** | NO | NO | NO | Proprietary | `INV-APPEND-06` |
-| **Multi-Host Parity & Lock Defense** | **YES (Verified)** | NO | NO | NO | Cloud Locked | `INV-MULTIHOST-07` |
-| **Unprivileged Execution (RunAsInvoker)** | **YES (Standard)** | N/A | N/A | N/A | N/A | `INV-UNPRIV-08` |
-| **Zero Runtime Dependencies** | **YES (Pure Python)** | NO | NO (Heavy libs) | NO (PyTorch/CUDA) | NO | `INV-PORTABLE-09` |
-| **Committed 48h Security SLA** | **YES (48h / 5d)** | None | None | None | Commercial | `INV-SLA-10` |
+| Evaluation Dimension | build-your-users-mind | Invariant Link |
+|---|---|---|
+| **100% Offline / Zero-Egress** | **YES (Strict)** | `INV-LOCAL-01` |
+| **Strict Loopback Boundary** | **YES (127.0.0.1 only)** | `INV-LOOPBACK-02` |
+| **Multi-Pass Secret Redaction** | **YES (Built-in)** | `INV-REDACT-03` |
+| **Deterministic Citable IDs** | **YES (SHA-256)** | `INV-DETERMINISTIC-04` |
+| **Strict Recommendation/Action Separation** | **YES (Hard Gate)** | `INV-SEPARATION-05` |
+| **Append-Only Decision Stream** | **YES (JSONL)** | `INV-APPEND-06` |
+| **Multi-Host Parity & Lock Defense** | **YES (Verified)** | `INV-MULTIHOST-07` |
+| **Unprivileged Execution (RunAsInvoker)** | **YES (Standard)** | `INV-UNPRIV-08` |
+| **Zero Runtime Dependencies** | **YES (Pure Python)** | `INV-PORTABLE-09` |
+| **Targeted 48h Security SLA** | **YES (48h / 5d)** | `INV-SLA-10` |
 
 ---
 
@@ -252,7 +243,7 @@ sequenceDiagram
 - `INV-MULTIHOST-07`: **Multi-Host Parity & Lock Defense** — Rigorous `.gitignore` defenses against sync conflicts, lock files, and multi-agent file collisions.
 - `INV-UNPRIV-08`: **Unprivileged Execution (`RunAsInvoker`)** — Pure standard user space execution; zero root, sudo, administrator, or UAC prompts required.
 - `INV-PORTABLE-09`: **Zero Runtime Dependencies** — Operates entirely with the Python 3.10+ standard library (`dependencies = []` in `pyproject.toml`).
-- `INV-SLA-10`: **Transparent Open-Source SLA** — Permissive MIT license, cross-platform CI matrix, and binding 48-hour security response SLA.
+- `INV-SLA-10`: **Transparent Open-Source SLA** — Permissive MIT license, cross-platform CI matrix, and targeted 48-hour security response SLA.
 
 ---
 
@@ -520,8 +511,8 @@ All 140 contract and projection tests pass (100% green) across Python 3.10, 3.11
 
 `build-your-users-mind` operates strictly local-first and unprivileged (`RunAsInvoker`). Network access occurs solely via loopback in Secure-Mode simulation.
 
-- **Vulnerability Disclosure**: 48-hour response acknowledgement and 5-business-day triage commitment.
-- **Reporting Contacts**: `security@ellmos.ai`, `security@open-bricks.org`, `support@lukasgeiger.com`, `lukas@open-bricks.org`.
+- **Vulnerability Disclosure**: 48-hour response acknowledgement and 5-business-day triage goal.
+- **Reporting Contacts**: `kontakt@lukas-geiger-ai.de`.
 - **Statutory Liability Disclaimer (§ 521 BGB)**: `build-your-users-mind` is provided free of charge as open-source software under the MIT License. In accordance with statutory German gratuitous contract law (§ 521 BGB / Gefälligkeitsrecht), liability of the author is limited to intent and gross negligence. Use at your own risk.
 
 ### 🌐 Sibling Tools & Ecosystem Matrix
