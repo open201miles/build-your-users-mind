@@ -134,10 +134,7 @@ class TestMetadataParity(unittest.TestCase):
         sec_text = self.security.read_text(encoding="utf-8")
         self.assertIn("# Security Policy", sec_text)
         self.assertIn("## Deutsch", sec_text)
-        self.assertIn("security@ellmos.ai", sec_text)
-        self.assertIn("support@lukasgeiger.com", sec_text)
-        self.assertIn("security@open-bricks.org", sec_text)
-        self.assertIn("lukas@open-bricks.org", sec_text)
+        self.assertIn("kontakt@lukas-geiger-ai.de", sec_text)
         self.assertIn("48 hours", sec_text)
         self.assertIn("GitHub Security Advisories", sec_text)
         self.assertIn("100% local-first", sec_text.lower())
@@ -259,10 +256,7 @@ class TestMetadataParity(unittest.TestCase):
         self.assertIn("Zero-Copyleft Guarantee", text)
         self.assertIn("Unprivileged User-Mode Operation (RunAsInvoker)", text)
         self.assertIn("§ 521 BGB Gefälligkeitsrecht", text)
-        self.assertIn("security@ellmos.ai", text)
-        self.assertIn("security@open-bricks.org", text)
-        self.assertIn("support@lukasgeiger.com", text)
-        self.assertIn("lukas@open-bricks.org", text)
+        self.assertIn("kontakt@lukas-geiger-ai.de", text)
         self.assertIn("48-hour response", text)
         for i in range(1, 11):
             expected = f"{i:02d}"

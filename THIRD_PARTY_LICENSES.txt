@@ -37,7 +37,7 @@ The following tools are utilized exclusively for offline automated testing, code
 - Zero-Copyleft Guarantee: All runtime code and development dependencies are governed strictly by permissive, business-friendly open-source licenses (MIT, Apache-2.0, PSF-2.0). The codebase contains zero GPL, AGPL, or viral copyleft components.
 - Unprivileged User-Mode Operation (RunAsInvoker): All extraction, normalization, chunking, validation, decision prediction, and scoring routines execute purely within unprivileged user space. No administrative rights, root elevation, sudo, or UAC prompts are ever required.
 - Statutory Liability Disclaimer: Unpaid open-source provision under § 521 BGB Gefälligkeitsrecht with liability limited to intent and gross negligence.
-- Binding Security Response SLA: Committed 48-hour response for security disclosures via security@ellmos.ai, security@open-bricks.org, support@lukasgeiger.com, and lukas@open-bricks.org.
+- Targeted Security Response SLA: Targeted 48-hour response for security disclosures via kontakt@lukas-geiger-ai.de.
 
 ## Governance & Runtime Invariants
 
@@ -51,4 +51,4 @@ build-your-users-mind strictly enforces ten foundational governance and runtime 
 - INV-MULTIHOST-07: Multi-Host Parity & Lock Defense (defense against sync conflicts, lock files, multi-host file collisions)
 - INV-UNPRIV-08: Unprivileged Execution (RunAsInvoker standard user-mode, zero elevation required)
 - INV-PORTABLE-09: Zero Runtime Dependencies (pure Python 3.10+ standard library)
-- INV-SLA-10: Transparent Open-Source SLA (permissive MIT license, multi-OS CI matrix, committed 48h security SLA)
+- INV-SLA-10: Transparent Open-Source SLA (permissive MIT license, multi-OS CI matrix, targeted 48h security SLA)

@@ -4,17 +4,13 @@
 
 <p align="center">
   <a href="https://github.com/open201miles/build-your-users-mind/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/open201miles/build-your-users-mind/ci.yml?branch=master&label=CI&logo=github" alt="CI"></a>
-  <a href="https://github.com/open201miles/build-your-users-mind/actions"><img src="https://img.shields.io/badge/tests-140%20passed%20%7C%20100%25%20gr%C3%BCn-brightgreen" alt="Tests"></a>
   <a href="https://github.com/open201miles/build-your-users-mind/releases"><img src="https://img.shields.io/badge/version-1.1.0--dev-blue" alt="Version"></a>
   <a href="https://www.python.org"><img src="https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue" alt="Python"></a>
   <a href="#"><img src="https://img.shields.io/badge/plattform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey" alt="Plattform"></a>
   <a href="NOTICE"><img src="https://img.shields.io/badge/Attribution-NOTICE-blue.svg" alt="Attribution"></a>
-  <a href="SECURITY.md"><img src="https://img.shields.io/badge/datenschutz-100%25%20Offline%20%7C%20Zero--Egress-brightgreen" alt="Datenschutz"></a>
   <a href="SECURITY.md"><img src="https://img.shields.io/badge/sicherheit-Local--First%20%7C%20Redaction--Bound-success" alt="Sicherheit"></a>
-  <a href="SECURITY.md"><img src="https://img.shields.io/badge/Sicherheits--SLA-48h%20Response%20%7C%205d%20Triage-blue" alt="Sicherheits-SLA"></a>
   <a href="THIRD_PARTY_LICENSES.txt"><img src="https://img.shields.io/badge/Level%201%20SBOM-Plain--Text%20Begleiter-brightgreen" alt="Level 1 SBOM"></a>
   <a href="MARKETING-LOG.txt"><img src="https://img.shields.io/badge/Marketing%20Log-aktiv-blue" alt="Marketing Log"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Gepr%C3%BCft-2026--10--29-blue" alt="Geprüft"></a>
   <a href="https://github.com/ellmos-ai"><img src="https://img.shields.io/badge/ecosystem-ellmos--ai-purple" alt="Ökosystem"></a>
   <a href="https://github.com/open-bricks"><img src="https://img.shields.io/badge/umbrella-open--bricks-indigo" alt="Dachorganisation"></a>
   <a href="llms.txt"><img src="https://img.shields.io/badge/llms.txt-bereit-brightgreen" alt="LLM-Ready"></a>
@@ -32,7 +28,7 @@
 - [1. Wichtigste Merkmale & Highlights](#sec-01)
 - [2. Systemarchitektur & Pipeline-Design](#sec-02)
 - [3. Zielgruppen-Personas & Auffindbarkeit](#sec-03)
-- [4. 10-Dimensionale Vergleichsmatrix vs. Alternativen](#sec-04)
+- [4. Eigenschaften im Überblick](#sec-04)
 - [5. Duale Mermaid-Diagramme & Zero-Egress Datenfluss](#sec-05)
 - [6. Governance & Laufzeit-Invarianten](#sec-06)
 - [7. Deterministische Pipeline & Verarbeitungsschritte](#sec-07)
@@ -137,22 +133,20 @@ Das System überführt unstrukturierte Konversationsprotokolle über vier entkop
 <a id="comparative-matrix"></a>
 <a id="4-vergleichsmatrix-vs-alternativen"></a>
 <a id="vergleichsmatrix"></a>
-## 4. 10-Dimensionale Vergleichsmatrix vs. Alternativen
+## 4. Eigenschaften im Überblick
 
-Die folgende 10-dimensionale Vergleichsmatrix stellt `build-your-users-mind` alternativen Personalisierungs- und Gedächtniskonzepten gegenüber, direkt verknüpft mit unseren Governance- und Laufzeit-Invarianten (`INV-LOCAL-01` bis `INV-SLA-10`):
-
-| Evaluierungs-Dimension | build-your-users-mind | Standard LLM-Prompting | Vektor-RAG / Embeddings | Fine-Tuned Custom Models | Externe Profiling SaaS | Invarianten-Link |
-|---|---|---|---|---|---|---|
-| **100% Offline / Zero-Egress** | **JA (Strikt)** | Cloud-API | Variabel | Variabel | NEIN (Hosted) | `INV-LOCAL-01` |
-| **Strikte Loopback-Grenze** | **JA (nur 127.0.0.1)** | N/A | N/A | N/A | NEIN | `INV-LOOPBACK-02` |
-| **Mehrstufige Geheimnisschwärzung** | **JA (Integriert)** | NEIN | Manuell | Manuell | Intransparent | `INV-REDACT-03` |
-| **Deterministische zitierbare IDs** | **JA (SHA-256)** | NEIN (Stochastisch) | Approximativ | NEIN (Black Box) | NEIN | `INV-DETERMINISTIC-04` |
-| **Strikte Empfehlungs-/Handlungstrennung** | **JA (Hard Gate)** | NEIN | NEIN | NEIN | NEIN | `INV-SEPARATION-05` |
-| **Append-Only Entscheidungsjournal** | **JA (JSONL)** | NEIN | NEIN | NEIN | Proprietär | `INV-APPEND-06` |
-| **Multi-Host Parität & Lock-Schutz** | **JA (Geprüft)** | NEIN | NEIN | NEIN | Cloud-Gesperrt | `INV-MULTIHOST-07` |
-| **Unprivilegierte Ausführung (RunAsInvoker)** | **JA (Standard)** | N/A | N/A | N/A | N/A | `INV-UNPRIV-08` |
-| **Null Laufzeit-Abhängigkeiten** | **JA (Reines Python)** | NEIN | NEIN (Schwere Libs) | NEIN (PyTorch/CUDA) | NEIN | `INV-PORTABLE-09` |
-| **Verbindliche 48h Sicherheits-SLA** | **JA (48h / 5d)** | Keine | Keine | Keine | Kommerziell | `INV-SLA-10` |
+| Evaluierungs-Dimension | build-your-users-mind | Invarianten-Link |
+|---|---|---|
+| **100% Offline / Zero-Egress** | **JA (Strikt)** | `INV-LOCAL-01` |
+| **Strikte Loopback-Grenze** | **JA (nur 127.0.0.1)** | `INV-LOOPBACK-02` |
+| **Mehrstufige Geheimnisschwärzung** | **JA (Integriert)** | `INV-REDACT-03` |
+| **Deterministische zitierbare IDs** | **JA (SHA-256)** | `INV-DETERMINISTIC-04` |
+| **Strikte Empfehlungs-/Handlungstrennung** | **JA (Hard Gate)** | `INV-SEPARATION-05` |
+| **Append-Only Entscheidungsjournal** | **JA (JSONL)** | `INV-APPEND-06` |
+| **Multi-Host Parität & Lock-Schutz** | **JA (Geprüft)** | `INV-MULTIHOST-07` |
+| **Unprivilegierte Ausführung (RunAsInvoker)** | **JA (Standard)** | `INV-UNPRIV-08` |
+| **Null Laufzeit-Abhängigkeiten** | **JA (Reines Python)** | `INV-PORTABLE-09` |
+| **Angestrebte 48h Sicherheits-SLA** | **JA (48h / 5d)** | `INV-SLA-10` |
 
 ---
 
@@ -498,8 +492,8 @@ Alle 140 Vertragstests bestehen (100% grün) unter Python 3.10 bis 3.13 auf Wind
 
 ### 🛡️ Sicherheitsrichtlinie & Haftungsausschluss
 
-- **Schwachstellenmeldung**: 48-Stunden Reaktionsbestätigung und 5-Tage Triage-Zusage.
-- **Meldekontakte**: `security@ellmos-ai.org`, `security@open-bricks.org`, `support@lukasgeiger.com`, `lukas@open-bricks.org`.
+- **Schwachstellenmeldung**: 48-Stunden Reaktionsbestätigung und 5-Tage Triage-Zielfrist.
+- **Meldekontakte**: `kontakt@lukas-geiger-ai.de`.
 - **Gesetzlicher Haftungsausschluss (§ 521 BGB)**: `build-your-users-mind` wird unentgeltlich als Open-Source-Software unter der MIT-Lizenz bereitgestellt. Gemäß § 521 BGB (Gefälligkeitsrecht) ist die Haftung des Autors auf Vorsatz und grobe Fahrlässigkeit beschränkt. Die Nutzung erfolgt auf eigenes Risiko.
 
 ### 🌐 Geschwister-Tools & Ökosystem-Matrix
