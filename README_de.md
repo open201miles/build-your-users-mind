@@ -106,25 +106,21 @@ Das System überführt unstrukturierte Konversationsprotokolle über vier entkop
 - **Profil**: Ingenieure, die autonome KI-Agenten-Schwärme (Claude Code, OpenAI Codex, Gemini CLI, Kimi Code) für Hintergrundaufgaben orchestrieren.
 - **Herausforderungen**: Agenten treffen bei Abwesenheit des Nutzers Fehlannahmen bei wiederkehrenden Entscheidungen oder brechen ungeschriebene Nutzerkonventionen.
 - **Lösung**: Empirisch fundiertes Feedforward-Modell, das historische Prompt-Entscheidungen in zitierfähige Regeln mit klaren Konfidenzstufen (🟢/🟡/🔴) überführt.
-- **Suchbegriffe**: `"ai agent theory of mind user model"`, `"autonomous agent feedback precognition"`.
 
 ### 👤 `[PERSONA-02]` Local-First & Datenschutz-fokussierte Desktop-Entwickler
 - **Profil**: Entwickler und Betreiber lokaler Workstations mit strikt isolierten, Zero-Egress oder proprietären Interaktionsprotokollen.
 - **Herausforderungen**: Cloud-basierte Personalisierungs-SaaS-Dienste leiten vertrauliche Prompts, API-Schlüssel und Geschäftsgeheimnisse an externe Server weiter.
 - **Lösung**: 100% Offline-Pipeline auf lokaler Festplatte mit mehrstufiger Geheimnisschwärzung, SHA-256 Manifest-Bindung und Loopback-Simulation.
-- **Suchbegriffe**: `"local-first user modeling from interaction logs"`, `"zero-egress prompt archaeology"`.
 
 ### 👤 `[PERSONA-03]` Kognitionswissenschaftler, Theory-of-Mind & HCI-Forscher
 - **Profil**: Wissenschaftler, die Theory-of-Mind (ToM), dyadische Mensch-KI-Interaktion und Feedback-Dynamiken in LLMs untersuchen.
 - **Herausforderungen**: Mangel an reproduzierbaren, offenen Benchmarks zur Messung der Vorhersagegenauigkeit von Nutzerreaktionen vor der Ausführung.
 - **Lösung**: Standardisierte 8-Typen Prompt-Archaeology Taxonomie, kalibrierte Brier-Scores, Log-Loss Metriken und Cohen's Kappa Inter-Rater Reliabilität.
-- **Suchbegriffe**: `"llm theory of mind prompt interaction protocols"`, `"calibrated feedback prediction scoring"`.
 
 ### 👤 `[PERSONA-04]` Prompt Engineers & Interaktionsprotokoll-Archäologen
 - **Profil**: Prompt Engineers, die langfristiges Konversationsgedächtnis über heterogene CLI-Tools und LLM-Frameworks hinweg vereinheitlichen möchten.
 - **Herausforderungen**: Inkompatible Protokollformate verschiedener Agenten (Claude Code, Codex Wire, Gemini SQLite, Kimi) führen zu fragmentiertem Gedächtnis.
 - **Lösung**: Erweiterbare Quell-Adapter zur Normalisierung heterogener Transkripte in stabile JSONL-Korpora mit ergebnisverknüpften Signal-IDs.
-- **Suchbegriffe**: `"prompt archaeology feedback precognition"`, `"agent memory decision support from prompt logs"`.
 
 ---
 

@@ -107,25 +107,21 @@ The system transforms raw conversational telemetry into a structured, evidence-c
 - **Profile**: Engineers orchestrating autonomous AI agent swarms (Claude Code, OpenAI Codex, Gemini CLI, Kimi Code) for background task automation.
 - **Pain Points**: Agents operating without user presence frequently make wrong assumptions on recurring decisions, break unspoken operator conventions, or hallucinate operator intent.
 - **Solution**: Empirically grounded feedforward model distilling actual historical prompt decisions into citable rules with explicit confidence tiers (🟢/🟡/🔴).
-- **High-Intent Queries**: `"ai agent theory of mind user model"`, `"autonomous agent feedback precognition"`.
 
 ### 👤 `[PERSONA-02]` Local-First & Privacy-Focused Desktop Engineers
 - **Profile**: Developers and operators managing local workstations with strict air-gapped, zero-egress, or sensitive proprietary interaction logs.
 - **Pain Points**: Cloud-based personalization SaaS tools exfiltrate private developer prompts, API keys, intellectual property, and interaction transcripts to third-party servers.
 - **Solution**: 100% offline pipeline operating entirely on local disk with multi-pass secret redaction, SHA-256 bound corpus manifests, and loopback-only Secure-Mode avatar simulation.
-- **High-Intent Queries**: `"local-first user modeling from interaction logs"`, `"zero-egress prompt archaeology"`.
 
 ### 👤 `[PERSONA-03]` Cognitive Science, Theory-of-Mind & HCI Researchers
 - **Profile**: Academic and industry researchers investigating Theory-of-Mind (ToM), dyadic human-agent interaction, and user feedback dynamics in large language models.
 - **Pain Points**: Lack of reproducible, open benchmarks and empirical taxonomies to measure how accurately an agent can predict human reactions before execution.
 - **Solution**: Standardized 8-type Prompt-Archaeology taxonomy, calibrated Brier score and log-loss evaluation metrics, and Cohen's Kappa inter-rater agreement tooling.
-- **High-Intent Queries**: `"llm theory of mind prompt interaction protocols"`, `"calibrated feedback prediction scoring"`.
 
 ### 👤 `[PERSONA-04]` Prompt Engineers & Interaction Log Archaeologists
 - **Profile**: Prompt engineers looking to systematize long-term conversational memory across heterogeneous CLI coding tools and LLM frameworks.
 - **Pain Points**: Incompatible log schemas across different agent harnesses (Claude Code, Codex session wire, Gemini SQLite, Kimi) leading to fragmented memory.
 - **Solution**: Extensible source adapters normalizing disparate agent transcripts into stable JSONL corpora with outcome-linked turn signals and non-destructive ID preservation.
-- **High-Intent Queries**: `"prompt archaeology feedback precognition"`, `"agent memory decision support from prompt logs"`.
 
 ---
 

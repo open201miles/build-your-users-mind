@@ -33,7 +33,7 @@ The Secure-Mode prototype re-applies built-in redaction to retrieved evidence, o
 
 If you discover a security vulnerability, data leak risk, or redaction bypass, please report it privately to the maintainers rather than opening a public issue:
 
-- **Security Team**: [kontakt@lukas-geiger-ai.de](mailto:kontakt@lukas-geiger-ai.de)
+- **Maintainer**: [kontakt@lukas-geiger-ai.de](mailto:kontakt@lukas-geiger-ai.de)
 - **GitHub Security Advisories**: [Open a Private Advisory](https://github.com/open201miles/build-your-users-mind/security/advisories)
 - **Response SLA**: Initial triage and acknowledgment within 48 hours.
 
@@ -68,6 +68,6 @@ Der Prototyp für den sicheren Modus schwärzt abgerufene Evidenz erneut, lässt
 
 Wenn Sie eine Sicherheitslücke, Schwärzungsumgehung oder unzureichende Isolation feststellen, melden Sie diese bitte vertraulich an die Maintainer:
 
-- **Sicherheitsteam**: [kontakt@lukas-geiger-ai.de](mailto:kontakt@lukas-geiger-ai.de)
+- **Maintainer**: [kontakt@lukas-geiger-ai.de](mailto:kontakt@lukas-geiger-ai.de)
 - **GitHub Security Advisories**: [Privaten Sicherheitsbericht öffnen](https://github.com/open201miles/build-your-users-mind/security/advisories)
 - **Reaktionszeit (SLA)**: Erste Rückmeldung möglichst innerhalb von 48 Stunden.

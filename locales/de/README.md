@@ -28,7 +28,7 @@
 - [1. Wichtigste Merkmale & Highlights](#sec-01)
 - [2. Systemarchitektur & Pipeline-Design](#sec-02)
 - [3. Zielgruppen-Personas & Auffindbarkeit](#sec-03)
-- [4. 10-Dimensionale Vergleichsmatrix vs. Alternativen](#sec-04)
+- [4. Eigenschaften im Überblick](#sec-04)
 - [5. Duale Mermaid-Diagramme & Zero-Egress Datenfluss](#sec-05)
 - [6. Governance & Laufzeit-Invarianten](#sec-06)
 - [7. Deterministische Pipeline & Verarbeitungsschritte](#sec-07)
@@ -85,7 +85,7 @@ Das System überführt unstrukturierte Konversationsprotokolle über vier entkop
 <a id="comparative-matrix"></a>
 <a id="4-vergleichsmatrix-vs-alternativen"></a>
 <a id="vergleichsmatrix"></a>
-## 4. 10-Dimensionale Vergleichsmatrix vs. Alternativen
+## 4. Eigenschaften im Überblick
 
 10-dimensionale Matrix gemappt auf die Laufzeit-Invarianten `INV-LOCAL-01` bis `INV-SLA-10`.
 
