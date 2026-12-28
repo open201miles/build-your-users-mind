@@ -3,6 +3,8 @@ from __future__ import annotations
 import contextlib
 import io
 import json
+import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -52,10 +54,29 @@ class Storage(PoolCase):
                 call()
         self.assertFalse((self.tmp / "repo" / "out").exists())
 
+    def test_refuses_a_linked_samples_folder_inside_a_repository(self) -> None:
+        self.pool.add(sample())
+        target, out = self.tmp / "repo" / "data", self.tmp / "out"
+        (self.tmp / "repo" / ".git").mkdir(parents=True)
+        target.mkdir()
+        out.mkdir()
+        old = target / ("T_" + "0" * 20 + ".txt")
+        old.write_text("keep", encoding="utf-8")
+        if os.name == "nt":
+            subprocess.run(["cmd", "/c", "mklink", "/J", str(out / "samples"), str(target)], check=True, capture_output=True)
+        else:
+            (out / "samples").symlink_to(target, target_is_directory=True)
+        (out / tp.EXPORT_MARK).touch()
+        with self.assertRaisesRegex(ValueError, "git repository"):
+            self.pool.export(out)
+        self.assertEqual([p.name for p in target.iterdir()], [old.name])
+
     def test_other_people_need_custom_rules(self) -> None:
-        with self.assertRaisesRegex(ValueError, "redaction-rules"):
-            self.pool.add(sample(third_parties=True))
         rules = self.tmp / "rules.json"
+        rules.write_text("[]", encoding="utf-8")
+        for path in ("", str(rules)):
+            with self.assertRaisesRegex(ValueError, "redaction-rules"):
+                self.pool.add(sample(third_parties=True), path)
         rules.write_text('[{"pattern": "Erika", "replacement": "[NAME]"}]', encoding="utf-8")
         stored = self.pool.add(sample(third_parties=True, text="Hello Erika"), str(rules))
         self.assertEqual(stored["text"], "Hello [NAME]")
@@ -139,6 +160,12 @@ class Query(PoolCase):
         self.assertEqual(self.pool.export(self.tmp / "out"), {"samples": 0, "pairs": 0, "sample_words": 0})
         self.assertEqual((self.tmp / "out" / "pairs.jsonl").read_text(encoding="utf-8"), "")
 
+    def test_parts_of_a_pending_text_stay_in_the_pool_too(self) -> None:
+        post = self.pool.add(sample(unit="full", text="Whole", consent="pending"))
+        part = self.pool.add(sample(unit="body", text="Part", parent=post["id"]))
+        self.pool.add(sample(text="Part of part", parent=part["id"]))
+        self.assertEqual(self.pool.usable(), [])
+
 
 class Export(PoolCase):
     def test_writes_own_texts_and_pairs_but_no_model_text_as_own(self) -> None:
@@ -160,6 +187,15 @@ class Export(PoolCase):
         self.pool.revoke(str(stored["id"]))
         self.pool.export(out)
         self.assertEqual([p.name for p in (out / "samples").iterdir()], ["T_mine.txt"])
+
+
+    def test_does_not_touch_a_folder_with_other_files(self) -> None:
+        out = self.tmp / "mine"
+        out.mkdir()
+        (out / "pairs.jsonl").write_text("mine", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "not empty"):
+            self.pool.export(out)
+        self.assertEqual([(p.name, p.read_text(encoding="utf-8")) for p in out.iterdir()], [("pairs.jsonl", "mine")])
 
 
 class CommandLine(PoolCase):

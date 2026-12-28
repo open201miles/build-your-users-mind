@@ -35,9 +35,10 @@ One JSON file per sample, described in `schemas/text-sample.schema.json`:
 
 - The pool and every export must be outside all git repositories. The script refuses anything else.
 - Built-in redaction runs before anything is stored. It covers keys, e-mail addresses and the like, but **not names**.
-  Samples with `third_parties: true` therefore need `--redaction-rules` with the names. Leave out texts about clients or
+  Samples with `third_parties: true` therefore need `--redaction-rules` with the names. The script cannot check whether
+  the list is complete. Leave out texts about clients or
   health instead of redacting them.
-- `pending` samples are stored but never returned or exported.
+- `pending` samples and their parts are stored but never returned or exported. Consent to a whole text includes its parts.
 - `revoke` deletes a sample and everything cut out of it. Run `export` again afterwards to update an earlier export.
 
 ## Use
@@ -53,5 +54,6 @@ python scripts/text_pool.py --pool ~/private/textpool revoke T_0123456789abcdef0
 topic or genre and marks them. A correction comes with its rejected draft, as an example of what not to do.
 
 `export` writes `samples/` (texts with authorship `self`) and `pairs.jsonl` (`{"draft": …, "final": …}` per line).
+It only writes to a new or empty folder, or to one of its own earlier exports.
 
 Agents should take over how an example is built, not its words. Project rules come before personal style.

@@ -18,7 +18,14 @@ import sys
 from datetime import date
 from pathlib import Path
 
-from pipeline_common import atomic_write_jsonl, atomic_write_text, load_jsonl, load_redaction_rules, redact
+from pipeline_common import (
+    DEFAULT_REDACTIONS,
+    atomic_write_jsonl,
+    atomic_write_text,
+    load_jsonl,
+    load_redaction_rules,
+    redact,
+)
 
 UNITS = ("headline", "hook", "closing", "subject", "body", "full")
 AUTHORSHIP = ("edited_llm", "self", "llm_approved")  # also the order of preference in a query
@@ -28,6 +35,7 @@ REQUIRED = {"unit", "genre", "date", "authorship", "consent", "third_parties", "
 OPTIONAL = {"topics", "register", "draft", "parent", "source_ref", "lesson", "lesson_status"}
 TAG = re.compile(r"[a-z0-9äöüß]+(?:-[a-z0-9äöüß]+)*")
 SAMPLE_ID = re.compile(r"T_[0-9a-f]{20}")
+EXPORT_MARK = ".text-pool-export"
 STAGES = ("exact", "other topic", "other genre")
 
 
@@ -87,9 +95,9 @@ class Pool:
 
     def add(self, sample: dict[str, object], redaction_rules: str = "") -> dict[str, object]:
         validate(sample)
-        if sample["third_parties"] and not redaction_rules:
-            raise ValueError("texts that mention other people need --redaction-rules for their names")
         rules = load_redaction_rules(redaction_rules)
+        if sample["third_parties"] and len(rules) == len(DEFAULT_REDACTIONS):
+            raise ValueError("texts that mention other people need --redaction-rules for their names")
         stored, count = dict(sample), 0
         for field in ("text", "draft", "source_ref", "lesson"):
             if field in stored:
@@ -118,7 +126,17 @@ class Pool:
         return len(gone)
 
     def usable(self) -> list[dict[str, object]]:
-        return [s for s in self.samples if s["consent"] in ("public", "private-ok")]
+        """Samples with consent. A part of a text without consent has none either."""
+        by_id = {s["id"]: s for s in self.samples}
+
+        def allowed(sample: dict[str, object] | None) -> bool:
+            while sample:
+                if sample["consent"] not in ("public", "private-ok"):
+                    return False
+                sample = by_id.get(sample.get("parent"))
+            return True
+
+        return [s for s in self.samples if allowed(s)]
 
     def query(self, unit: str, genre: str = "", topics: tuple[str, ...] = (), count: int = 5) -> dict[str, object]:
         """Fills up with less fitting samples instead of returning nothing, and says so."""
@@ -142,11 +160,15 @@ class Pool:
     def export(self, out: Path, genre: str = "") -> dict[str, int]:
         """Writes the two inputs of a style ranker: own texts, and pairs of draft and approved version."""
         out = outside_git(out)
+        folder = outside_git(out / "samples")  # could be a link to somewhere else
+        mark = out / EXPORT_MARK
+        if out.exists() and any(out.iterdir()) and not mark.exists():
+            raise ValueError(f"not empty and not an earlier export: {out}")
+        atomic_write_text(mark, "Written by text_pool.py export, which replaces the files here.\n")
         chosen = [s for s in self.usable() if not genre or genre in s["genre"]]  # type: ignore[operator]
         whole = {s["id"] for s in chosen if s["authorship"] == "self"}
         own = [s for s in chosen if s["id"] in whole and s.get("parent") not in whole]  # do not count a part twice
         pairs = [s for s in chosen if s["authorship"] == "edited_llm"]
-        folder = out / "samples"
         for old in folder.glob("T_*.txt"):  # a revoked sample must not survive in an older export
             if SAMPLE_ID.fullmatch(old.stem):
                 old.unlink()
