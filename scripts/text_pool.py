@@ -42,7 +42,8 @@ STAGES = ("exact", "other topic", "other genre")
 def outside_git(path: Path) -> Path:
     resolved = path.expanduser().resolve()
     for folder in (resolved, *resolved.parents):
-        if (folder / ".git").exists():
+        git = folder / ".git"
+        if git.is_file() or (git / "HEAD").exists():  # a file in worktrees and submodules; an empty folder is no repository
             raise ValueError(f"private texts must not live in a git repository: {folder}")
     return resolved
 

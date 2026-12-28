@@ -24,6 +24,12 @@ def sample(**changes: object) -> dict[str, object]:
     return {k: v for k, v in (base | changes).items() if v is not None}
 
 
+def repository(folder: Path) -> Path:
+    (folder / ".git").mkdir(parents=True)
+    (folder / ".git" / "HEAD").write_text("ref: refs/heads/main\n", encoding="utf-8")
+    return folder
+
+
 class PoolCase(unittest.TestCase):
     def setUp(self) -> None:
         temp = tempfile.TemporaryDirectory()
@@ -47,17 +53,24 @@ class Storage(PoolCase):
         self.assertEqual(json.loads(stored)["redactions"], 4)
 
     def test_refuses_git_repositories_for_pool_and_export(self) -> None:
-        (self.tmp / "repo" / ".git").mkdir(parents=True)
+        repository(self.tmp / "repo")
+        (self.tmp / "worktree").mkdir()
+        (self.tmp / "worktree" / ".git").write_text("gitdir: elsewhere", encoding="utf-8")
         for call in (lambda: tp.Pool(self.tmp / "repo" / "private" / "pool"),
+                     lambda: tp.Pool(self.tmp / "worktree" / "pool"),
                      lambda: self.pool.export(self.tmp / "repo" / "out")):
             with self.assertRaisesRegex(ValueError, "git repository"):
                 call()
         self.assertFalse((self.tmp / "repo" / "out").exists())
 
+    def test_an_empty_git_folder_is_no_repository(self) -> None:
+        (self.tmp / "synced" / ".git" / "info").mkdir(parents=True)
+        self.assertEqual(tp.Pool(self.tmp / "synced" / "pool").add(sample())["redactions"], 0)
+
     def test_refuses_a_linked_samples_folder_inside_a_repository(self) -> None:
         self.pool.add(sample())
         target, out = self.tmp / "repo" / "data", self.tmp / "out"
-        (self.tmp / "repo" / ".git").mkdir(parents=True)
+        repository(self.tmp / "repo")
         target.mkdir()
         out.mkdir()
         old = target / ("T_" + "0" * 20 + ".txt")
