@@ -102,6 +102,8 @@ The ToM model must **actually be used**, not just exist:
 - Secure-Mode output is labelled `SIMULATED USER TEXT — NOT A USER STATEMENT`, never contains the
   private generation prompt, and always carries `execution_authorized=false`. Low/novel evidence
   escalates to the operator. Role-mode impersonation and external delivery are not implemented.
+- To write in the user's style, query `scripts/text_pool.py` for examples of the same text part and genre. Take over how
+  they are built, never their sentences. Store a correction only with the user's consent (`docs/TEXT-POOL.md`).
 
 ## Bias & Limits (always mention)
 - **Silent approval is invisible** → corrections are overrepresented, making the avatar appear "critical".

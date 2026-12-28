@@ -15,13 +15,15 @@
     "gemini": "scripts/adapters/gemini_adapter.py",
     "kimi": "scripts/adapters/kimi_adapter.py",
     "decision_prediction": "scripts/decision_prediction.py",
-    "secure_text_avatar": "scripts/secure_text_avatar.py"
+    "secure_text_avatar": "scripts/secure_text_avatar.py",
+    "text_pool": "scripts/text_pool.py"
   },
   "provides": [
     "memory.user-model",
     "decision.preferences",
     "decision.prediction-events",
-    "avatar.text-simulation.secure"
+    "avatar.text-simulation.secure",
+    "text.style-samples"
   ],
   "requires": [],
   "optional": [
@@ -59,6 +61,7 @@
     {"type": "cli-wrapper", "id": "scripts/adapters/gemini_adapter.py"},
     {"type": "cli-wrapper", "id": "scripts/adapters/kimi_adapter.py"},
     {"type": "cli-wrapper", "id": "scripts/decision_prediction.py"},
-    {"type": "cli-wrapper", "id": "scripts/secure_text_avatar.py"}
+    {"type": "cli-wrapper", "id": "scripts/secure_text_avatar.py"},
+    {"type": "cli-wrapper", "id": "scripts/text_pool.py"}
   ]
 }

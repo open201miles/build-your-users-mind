@@ -312,6 +312,8 @@ python scripts/secure_text_avatar.py --corpus ./STUDIE/00_corpus.jsonl --scenari
 python scripts/secure_text_avatar.py --corpus ./STUDIE/00_corpus.jsonl --scenario "Should release work continue locally?" --provider ollama --model <local-model>
 ```
 
+`scripts/text_pool.py` keeps the user's own texts and their corrections of model drafts in a private folder outside every git repository, and finds examples when an agent has to write in their style. See [`docs/TEXT-POOL.md`](docs/TEXT-POOL.md).
+
 ---
 
 <a id="sec-10"></a>
