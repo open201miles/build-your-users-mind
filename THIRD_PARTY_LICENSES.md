@@ -119,7 +119,7 @@ limitations under the License.
 
 - **Unprivileged User-Mode Operation (`RunAsInvoker`)**: All CLI scripts, extraction pipelines, chunking, validation, decision prediction, and scoring tools run strictly in unprivileged user space. No administrative rights, root elevation, sudo, or UAC prompts are ever required.
 - **Statutory Liability Disclaimer**: Unpaid open-source provision under § 521 BGB Gefälligkeitsrecht with liability limited to intent and gross negligence.
-- **Binding Security Response SLA**: Committed 48-hour response for security disclosures via `security@ellmos.ai`, `security@open-bricks.org`, `support@lukasgeiger.com`, and `lukas@open-bricks.org`.
+- **Targeted Security Response SLA**: Targeted 48-hour response for security disclosures via `kontakt@lukas-geiger-ai.de`.
 
 ### Invariants Matrix
 
@@ -134,4 +134,4 @@ limitations under the License.
 | `INV-MULTIHOST-07` | Multi-Host Parity & Lock Defense (defense against sync conflicts, lock files, multi-host file collisions) | `VERIFIED` |
 | `INV-UNPRIV-08` | Unprivileged Execution (RunAsInvoker standard user-mode, zero elevation required) | `VERIFIED` |
 | `INV-PORTABLE-09` | Zero Runtime Dependencies (pure Python 3.10+ standard library `dependencies = []`) | `VERIFIED` |
-| `INV-SLA-10` | Transparent Open-Source SLA (permissive MIT license, multi-OS CI matrix, committed 48h security SLA) | `VERIFIED` |
+| `INV-SLA-10` | Transparent Open-Source SLA (permissive MIT license, multi-OS CI matrix, targeted 48h security SLA) | `VERIFIED` |
