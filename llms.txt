@@ -86,6 +86,9 @@ Umbrella: open-bricks
 - `scripts/score_predictions.py` - prediction scoring and escalation rate evaluator.
 - `scripts/decision_prediction.py` - append-only decision prediction, validation, recovery scoring and calibration.
 - `scripts/secure_text_avatar.py` - evidence-gated Secure-Mode text simulation with plan-only and loopback Ollama providers.
+- `scripts/text_pool.py` - private pool of own texts and corrections: add, query, export, revoke.
+- `schemas/text-sample.schema.json` - text pool sample contract.
+- `docs/TEXT-POOL.md` - what to store, privacy rules and use of the text pool.
 - `schemas/decision-prediction-event.schema.json` - versioned decision-event contract.
 - `schemas/secure-text-avatar-output.schema.json` - safe simulated-text output contract.
 - `docs/DECISION-PREDICTION-AND-SECURE-TEXT.md` - architecture, scoring and registry-integration notes.

@@ -294,6 +294,8 @@ python scripts/decision_prediction.py --events templates/DECISION-PREDICTION-EVE
 python scripts/secure_text_avatar.py --corpus ./STUDIE/00_corpus.jsonl --scenario "Should release work continue locally?"
 ```
 
+`scripts/text_pool.py` sammelt eigene Texte und Korrekturen an Modellentwürfen in einem privaten Ordner außerhalb jedes Git-Repos und liefert Beispiele, wenn ein Agent im Stil des Nutzers schreiben soll. Siehe [`docs/TEXT-POOL.md`](docs/TEXT-POOL.md).
+
 ---
 
 <a id="sec-10"></a>
