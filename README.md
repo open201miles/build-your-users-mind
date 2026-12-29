@@ -10,8 +10,6 @@
   <a href="NOTICE"><img src="https://img.shields.io/badge/Attribution-NOTICE-blue.svg" alt="Attribution"></a>
   <a href="SECURITY.md"><img src="https://img.shields.io/badge/security-Local--First%20%7C%20Redaction--Bound-success" alt="Security"></a>
   <a href="THIRD_PARTY_LICENSES.txt"><img src="https://img.shields.io/badge/Level%201%20SBOM-Plain--Text%20Companion-brightgreen" alt="Level 1 SBOM"></a>
-  <a href="MARKETING-LOG.txt"><img src="https://img.shields.io/badge/Marketing%20Log-active-blue" alt="Marketing Log"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Last--Checked-2026--10--29-blue" alt="Last Checked"></a>
   <a href="https://github.com/ellmos-ai"><img src="https://img.shields.io/badge/ecosystem-ellmos--ai-purple" alt="Ecosystem"></a>
   <a href="https://github.com/open-bricks"><img src="https://img.shields.io/badge/umbrella-open--bricks-indigo" alt="Umbrella"></a>
   <a href="llms.txt"><img src="https://img.shields.io/badge/llms.txt-ready-brightgreen" alt="LLM-Ready"></a>
@@ -417,7 +415,6 @@ build-your-users-mind/
 ├── CONTRIBUTING.md              # Bilingual contribution guide & quality gates
 ├── LICENSE                      # Permissive MIT open-source license
 ├── llms.txt                     # RAG discovery and machine-readable index
-├── MARKETING-LOG.txt            # Audit, marketing and discoverability ledger
 ├── NOTICE                       # Canonical copyright attribution notice
 ├── pyproject.toml               # PEP 621 package metadata & pytest configuration
 ├── README.md                    # Authoritative English documentation

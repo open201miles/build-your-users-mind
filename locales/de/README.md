@@ -10,7 +10,6 @@
   <a href="../../NOTICE"><img src="https://img.shields.io/badge/Attribution-NOTICE-blue.svg" alt="Attribution"></a>
   <a href="../../SECURITY.md"><img src="https://img.shields.io/badge/sicherheit-Local--First%20%7C%20Redaction--Bound-success" alt="Sicherheit"></a>
   <a href="../../THIRD_PARTY_LICENSES.txt"><img src="https://img.shields.io/badge/Level%201%20SBOM-Plain--Text%20Begleiter-brightgreen" alt="Level 1 SBOM"></a>
-  <a href="../../MARKETING-LOG.txt"><img src="https://img.shields.io/badge/Marketing%20Log-aktiv-blue" alt="Marketing Log"></a>
   <a href="https://github.com/ellmos-ai"><img src="https://img.shields.io/badge/ecosystem-ellmos--ai-purple" alt="Ökosystem"></a>
   <a href="https://github.com/open-bricks"><img src="https://img.shields.io/badge/umbrella-open--bricks-indigo" alt="Dachorganisation"></a>
   <a href="../../llms.txt"><img src="https://img.shields.io/badge/llms.txt-bereit-brightgreen" alt="LLM-Ready"></a>

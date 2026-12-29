@@ -93,18 +93,6 @@ Umbrella: open-bricks
 - `tests/test_metadata.py` - metadata, CI matrix, security, schema, discovery and zero-egress contract tests.
 - `.gitignore` - excludes private corpora, generated avatar files, logs and local data.
 
-## Search phrases
-
-- `open201miles/build-your-users-mind`
-- `build-your-users-mind theory of mind user model`
-- `AI agent theory of mind user model`
-- `LLM user modeling from interaction logs`
-- `prompt archaeology feedback precognition`
-- `Codex Claude Gemini Kimi source adapters`
-- `local-first AI personalization templates`
-- `agent memory decision support from prompt logs`
-- `theory of us AI agent memory`
-
 ## Disambiguation
 
 This repository is not a hosted AI personalization SaaS, not an HR platform, not a chatbot persona collection, not a generic prompt library and not a psychological or medical diagnosis tool. It is a local-first recipe and template kit for private agent-memory and decision-support workflows.
