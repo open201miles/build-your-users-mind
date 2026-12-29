@@ -27,7 +27,7 @@ Umbrella: open-bricks
 - [1. Key Features & Highlights](README.md#sec-01) - Local-first user preference model, quick reference & core boundaries.
 - [2. System Architecture & Pipeline Design](README.md#sec-02) - 4-stage pipeline from extraction to theory-of-us synthesis.
 - [3. Target Personas & Discoverability](README.md#sec-03) - 4 personas: Agent developers, desktop engineers, ToM researchers, prompt engineers.
-- [4. Comparative Matrix vs. Alternatives](README.md#sec-04) - 10-dimension comparison mapped to INV-LOCAL-01..INV-SLA-10.
+- [4. At a glance](README.md#sec-04) - Properties of this project mapped to INV-LOCAL-01..INV-SLA-10.
 - [5. Dual Mermaid Diagrams & Zero-Egress Lifecycle](README.md#sec-05) - Topology and sequence diagrams.
 - [6. Governance & Runtime Invariants](README.md#sec-06) - 10 core invariants (INV-LOCAL-01..INV-SLA-10).
 - [7. Deterministic Pipeline & Processing Steps](README.md#sec-07) - Extract, merge, chunk, classify, aggregate, author.

@@ -86,7 +86,7 @@ Das System überführt unstrukturierte Konversationsprotokolle über vier entkop
 <a id="vergleichsmatrix"></a>
 ## 4. Eigenschaften im Überblick
 
-10-dimensionale Matrix gemappt auf die Laufzeit-Invarianten `INV-LOCAL-01` bis `INV-SLA-10`.
+Eigenschaften des Projekts, zugeordnet zu den Laufzeit-Invarianten `INV-LOCAL-01` bis `INV-SLA-10`.
 
 ---
 
